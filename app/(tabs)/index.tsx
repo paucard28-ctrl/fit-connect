@@ -1,98 +1,112 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import {
+  Pressable,
+  SafeAreaView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="dark-content" />
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <View style={styles.content}>
+        <View style={styles.logoBox}>
+          <Text style={styles.logoLetter}>M</Text>
+        </View>
+
+        <Text style={styles.title}>Move</Text>
+        <Text style={styles.subtitle}>WITH PAULIS</Text>
+
+        <Text style={styles.description}>
+          Personal training, strength and wellness designed to help you move
+          with intention.
+        </Text>
+
+        <Pressable style={styles.primaryButton}>
+          <Text style={styles.primaryButtonText}>Get Started</Text>
+        </Pressable>
+
+        <Pressable style={styles.secondaryButton}>
+          <Text style={styles.secondaryButtonText}>Log In</Text>
+        </Pressable>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  container: {
+    flex: 1,
+    backgroundColor: '#F4F1EB',
+  },
+  content: {
+    flex: 1,
+    justifyContent: 'center',
+    paddingHorizontal: 28,
+  },
+  logoBox: {
+    width: 72,
+    height: 72,
+    borderRadius: 22,
+    backgroundColor: '#A8AB7A',
     alignItems: 'center',
-    gap: 8,
+    justifyContent: 'center',
+    alignSelf: 'center',
+    marginBottom: 22,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  logoLetter: {
+    color: '#FFFFFF',
+    fontSize: 34,
+    fontWeight: '700',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  title: {
+    fontSize: 44,
+    fontWeight: '700',
+    color: '#2F2F2F',
+    textAlign: 'center',
+  },
+  subtitle: {
+    fontSize: 12,
+    letterSpacing: 4,
+    color: '#737373',
+    textAlign: 'center',
+    marginTop: 3,
+  },
+  description: {
+    fontSize: 17,
+    lineHeight: 25,
+    color: '#666666',
+    textAlign: 'center',
+    marginTop: 28,
+    marginBottom: 46,
+    paddingHorizontal: 8,
+  },
+  primaryButton: {
+    backgroundColor: '#A8AB7A',
+    paddingVertical: 17,
+    borderRadius: 16,
+    alignItems: 'center',
+    marginBottom: 14,
+  },
+  primaryButtonText: {
+    color: '#FFFFFF',
+    fontSize: 17,
+    fontWeight: '600',
+  },
+  secondaryButton: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#D8D3C8',
+    paddingVertical: 17,
+    borderRadius: 16,
+    alignItems: 'center',
+  },
+  secondaryButtonText: {
+    color: '#2F2F2F',
+    fontSize: 17,
+    fontWeight: '600',
   },
 });
